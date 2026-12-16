@@ -3,21 +3,17 @@
 ## Used
 
 | Tool | Why |
-|---|---|
-| Python >= 3.11 | Oldest CPython still receiving security fixes; 3.10 reached end of life in October 2026 (LESSONS L300). |
-| uv | Fast, reproducible environments and builds on Windows and Linux. |
-| hatchling | Simple, standards-based build backend; no setup.py. |
-| ruff | Lint and format in one fast tool. |
-| mypy (strict) | Catches type errors before release; the package ships `py.typed`. |
-| pytest + pytest-cov | De facto standard test runner with branch coverage. |
-| gitleaks | Secret scanning locally and in CI. |
-| GitHub Actions + Dependabot | Thin CI wrapper over the local gates; weekly dependency updates. |
+| --- | --- |
+| Python >= 3.11 | The code uses `from __future__ import annotations`, `str | None`, frozen dataclasses and `collections.abc` types. |
+| Python standard library | No runtime dependencies: `argparse`, `json`, `dataclasses`, `pathlib`, `datetime`, `types`, `typing` and `collections.abc` cover parsing, pricing, modeling and the CLI. |
+| pytest | Test runner for the offline suite under `tests/`; fixtures are local JSONL and price-table files. |
+| Local fixtures | `tests/fixtures/logs.txt` and price-table fixtures; no live model or remote service is used. |
 
 ## Discarded
 
 | Tool | Why not |
-|---|---|
-| Poetry | Slower, and uv covers the same needs with standard dependency groups. |
-| black + isort + flake8 | Replaced by ruff: one tool instead of three. |
-| tox / nox | The OS matrix lives in CI; locally a single `scripts/check.py` is enough. |
-| Shell scripts for gates | Not portable to Windows; the gates are a stdlib Python script. |
+| --- | --- |
+| Provider SDKs / API clients | The analyzer reads request logs offline; it does not call a provider API or a live model. |
+| Third-party runtime dependencies | `allowed_dependencies` is empty; the package uses the standard library only. |
+| Remote-service tests | The package has no Redis, Kafka or PostgreSQL dependency; tests use local fixtures and run offline. |
+| Real provider pricing in the bundled table | The bundled price table contains clearly marked synthetic example prices, not real provider pricing. |

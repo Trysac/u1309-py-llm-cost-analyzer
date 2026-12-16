@@ -1,23 +1,16 @@
-"""Behavior tests for the public API of py_llm_cost_analyzer."""
+"""Public API surface tests for py_llm_cost_analyzer."""
 
-from __future__ import annotations
-
-import pytest
-
-import py_llm_cost_analyzer
+import py_llm_cost_analyzer as package
 
 
-def test_normalize_trims_and_lowercases() -> None:
-    assert py_llm_cost_analyzer.normalize("  Hello World ") == "hello world"
+def test_version() -> None:
+    assert package.__version__ == "0.1.0"
 
 
-@pytest.mark.parametrize("value", ["", "   ", "\t\n"])
-def test_normalize_rejects_blank_input(value: str) -> None:
-    with pytest.raises(ValueError, match="must not be empty"):
-        py_llm_cost_analyzer.normalize(value)
+def test_all_exports_resolve() -> None:
+    for name in package.__all__:
+        assert getattr(package, name) is not None
 
 
-def test_version_is_semver() -> None:
-    parts = py_llm_cost_analyzer.__version__.split(".")
-    assert len(parts) == 3
-    assert all(part.isdigit() for part in parts)
+def test_all_has_no_duplicates() -> None:
+    assert len(package.__all__) == len(set(package.__all__))

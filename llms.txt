@@ -1,16 +1,15 @@
 # py-llm-cost-analyzer
 
-> Analyzer of multi-provider LLM JSONL logs estimating savings from prompt caching, batch and model switch per endpoint Python package `trysac-py-llm-cost-analyzer`, import name `py_llm_cost_analyzer`, MIT licensed,
-> Python >= 3.11, no runtime dependencies.
+> Analyzer of multi-provider LLM JSONL logs estimating savings from prompt caching, batch and model switch per endpoint. Python package `trysac-py-llm-cost-analyzer`, import name `py_llm_cost_analyzer`, MIT licensed, Python >= 3.11, no runtime dependencies. It parses synthetic JSONL logs offline and never calls a model or provider API.
 
 ## Docs
 
-- [README](README.md): problem, install, usage example
-- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
-- [Architecture](docs/ARCHITECTURE.md): shape of the package and its public API
-- [Testing](docs/TESTING.md): how to run and extend the tests
+- [README](README.md): problem, installation, usage examples, public API, limits
+- [Project](docs/PROJECT.md): objective, scope and out-of-scope
+- [Architecture](docs/ARCHITECTURE.md): modules, data flow, estimation formulas, limits
+- [Testing](docs/TESTING.md): tests, fixtures and offline policy
+- [Security](docs/SECURITY.md): threat model and enforced limits
 
 ## Optional
 
-- [Stack](docs/STACK.md): tools used and discarded
-- [Changelog](CHANGELOG.md): release history
+- [Stack](docs/STACK.md): runtime and test stack
