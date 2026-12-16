@@ -3,27 +3,24 @@
 ## Running
 
 ```sh
-uv run pytest --cov=py_llm_cost_analyzer   # tests with coverage report
-uv run python scripts/check.py      # every gate, as CI and the factory run it
+python -m pytest
+python -m py_llm_cost_analyzer tests/fixtures/logs.txt --prices tests/fixtures/prices.json
 ```
+
+The second command exercises the CLI end to end and exits with code 0 when the report is produced.
 
 ## Policy
 
-- Branch coverage of `src/py_llm_cost_analyzer` must stay at or above 80 %; the gate fails below it.
-- Tests exercise the public API (`import py_llm_cost_analyzer`) and assert every observable effect:
-  return values, raised exceptions and their messages.
-- Each bug fix starts with a failing test that reproduces it.
-- Tests are deterministic: no network, no wall clock, no dependence on test order.
+- Tests are deterministic and offline: they use recorded/local fixtures and never call a live model, provider API or remote service.
+- The suite covers every exported function, including error paths and the typed error codes.
+- Parser tests include adversarial probes for the named limits (oversized line, oversized prompt, too many records, JSON nesting depth).
+- The hand-calculated fixture case pins the estimation formulas: total cost 3.36 with savings 0.03 (caching), 0.30 (batch) and 3.21 (switch), for total savings 3.54.
+- Each bug fix starts with a test that reproduces it.
 
 ## Tiers
 
-- Local tier (every gate run, coverage measured here): unit and property tests, plus conformance on small
-  fixtures kept in the repository.
-- CI tier: conformance that needs an external tool or a download. Mark them `@pytest.mark.conformance`; `scripts/check.py` deselects them locally
-  (unless `FABRICA_CI=1`). The CI `conformance` job sets `FABRICA_CI=1` and runs the full suite. Tools are installed
-  by the optional `ci/conformance-setup.sh` (bash, CI only; verify every download against a pinned SHA-256), and
-  tagged tests skip cleanly when their tool is missing.
+There is no conformance tier that contacts an external service. The package has no runtime dependencies, and the test suite uses local fixtures only.
 
 ## Layout
 
-`tests/test_<module>.py` mirrors each public module. Shared fixtures go in `tests/conftest.py`.
+Tests live under `tests/`. Shared fixtures are in `tests/conftest.py`; the JSONL fixture is `tests/fixtures/logs.txt` (stored as `.txt` because `.jsonl` is not an allowed file type in this repository) and the price fixture is `tests/fixtures/prices.json`. Test modules cover parsing, price-table validation, analysis, report rendering and the CLI subprocess exit code.

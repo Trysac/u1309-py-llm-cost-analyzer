@@ -1,0 +1,4 @@
+{"model": "model-sonnet", "endpoint": "/v1/messages", "usage": {"input_tokens": 1200, "output_tokens": 300, "cache_read_input_tokens": 800}, "prompt": "You are a helpful assistant. Summarize the quarterly report."}
+{"model": "model-sonnet", "endpoint": "/v1/messages", "usage": {"input_tokens": 900, "output_tokens": 250, "cache_read_input_tokens": 600}, "prompt": "You are a helpful assistant. Summarize the yearly report."}
+{"model": "model-large", "endpoint": "/v1/chat/completions", "usage": {"prompt_tokens": 2000, "completion_tokens": 400, "prompt_tokens_details": {"cached_tokens": 500}}, "prompt": "Draft a release note.", "batch_eligible": true}
+{"model": "model-mini", "endpoint": "/v1/generate", "input_tokens": 5000, "output_tokens": 1000, "cached_tokens": 0, "prompt": "Summarize this document.", "batch_eligible": true}
