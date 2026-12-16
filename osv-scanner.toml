@@ -1,0 +1,5 @@
+# Factory-owned OSV-Scanner exceptions (agents must not edit this file). Each one names its reason and expires, so
+# the osv gate fails again on its own once the date passes and the exception has to be reviewed.
+#
+# No exceptions today. The filelock exception of LESSONS L61 left when the floor moved to Python 3.11 (L300): it only
+# covered the Python 3.10 resolution, where no fixed release existed.
