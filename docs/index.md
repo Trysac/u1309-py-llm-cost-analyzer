@@ -9,7 +9,7 @@ LLM bills grow without knowing which endpoint costs what or what caching or batc
 ## Quick start
 
 ```console
-pip install trysac-py-llm-cost-analyzer
+pip install "git+https://github.com/Trysac/u1309-py-llm-cost-analyzer"
 python -m py_llm_cost_analyzer logs.txt --prices prices.json
 ```
 
